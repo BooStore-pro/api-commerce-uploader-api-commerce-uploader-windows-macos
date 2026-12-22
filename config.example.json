@@ -1,0 +1,20 @@
+{
+  "active_site": "example.com",
+  "sites": [
+    {
+      "domain": "example.com",
+      "keys": {
+        "articles": "",
+        "blog_categories": "",
+        "pages": "",
+        "blocks": "",
+        "products": "",
+        "shop_categories": "",
+        "shop_producers": "",
+        "shop_collections": "",
+        "comments": "",
+        "styles": ""
+      }
+    }
+  ]
+}
