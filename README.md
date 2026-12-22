@@ -32,29 +32,60 @@ $env:GOOS="windows"; $env:GOARCH="amd64"; go build -trimpath -ldflags="-s -w" -o
 
 The GitHub Actions workflow in `.github/workflows/build.yml` builds all targets on push/tag or manually and uploads artifacts; tag builds are attached to GitHub Releases.
 
-## Run
+## Quick Start
 
-Double-click the executable, or:
+### Windows
+
+1. Use `BoostoreManager-Windows-x64.exe`.
+2. Double-click the file. A console window opens and the browser starts at `http://127.0.0.1:8787`.
+3. If Windows Firewall asks for access, allow it for **Private networks** only (the app listens on `127.0.0.1`).
+4. Add your site domain, save the API key for the needed section, then download/upload files.
+5. Keep the console window open while using the app; closing it stops the local server.
+
+### Windows SmartScreen warning
+
+The executable is not code-signed, so Windows may show **“Windows protected your PC”**. This is normal for unsigned builds. Use one of these methods:
+
+1. **Per-file bypass (recommended):**
+   - Click **More info** → **Run anyway**.
+2. **If “Run anyway” is not shown, or Windows says the file is blocked:**
+   - Right-click the `.exe` → **Properties** → check **Unblock** at the bottom → **Apply** → **OK**.
+   - Or open PowerShell in the file folder and run:
+     ```powershell
+     Unblock-File .\BoostoreManager-Windows-x64.exe
+     ```
+3. **Temporarily disable SmartScreen reputation checks on your own PC (use only if the steps above do not work):**
+   - Open **Windows Security** → **App & browser control** → **Reputation-based protection** → **Settings**.
+   - Turn off **Check apps and files** and **Potentially unwanted app blocking**.
+   - You can turn them back on after launching the app.
+   - If Windows 11 shows **Smart App Control** blocking the app, disabling it is in **Windows Security → App & browser control → Smart App Control** (turning it off is not easily reversible; do this only if you understand the risk).
+4. Do **not** disable protection permanently for other users. For public distribution without warnings, sign the executable with a code-signing certificate (OV/EV, Microsoft Trusted Signing, or SignPath for open-source).
+
+### macOS
+
+1. Choose the correct file:
+   - `BoostoreManager-macOS-AppleSilicon` for Apple Silicon (M1/M2/M3/M4);
+   - `BoostoreManager-macOS-Intel` for Intel Macs.
+2. Try to open it:
+   - **Right-click → Open**, then confirm **Open**;
+   - or open **System Settings → Privacy & Security** and click **Open Anyway** for the blocked app.
+3. If macOS still says the app is damaged/unidentified, remove the quarantine flag in Terminal:
+   ```bash
+   xattr -d com.apple.quarantine ./BoostoreManager-macOS-AppleSilicon
+   ```
+4. Allow the app in the firewall dialog if shown; the browser opens `http://127.0.0.1:8787`.
+
+Unsigned macOS builds cannot be fully “accepted” by Gatekeeper without an Apple Developer ID certificate and notarization; the steps above are the local bypass for your own machine.
+
+## Run From Terminal (optional)
 
 ```bash
-./boostore-manager-windows-amd64.exe
+./BoostoreManager-Windows-x64.exe
 # optional flags:
 # -addr 127.0.0.1:8787   local listen address
 # -data boostore-data    data directory (relative to executable or absolute)
 # -no-open               do not open browser automatically
 ```
-
-### macOS Gatekeeper
-
-Unsigned macOS builds may be blocked on first launch. Right-click the file → **Open**, or remove quarantine:
-
-```bash
-xattr -d com.apple.quarantine ./boostore-manager-darwin-arm64
-```
-
-### Windows SmartScreen
-
-Unsigned Windows builds may show a SmartScreen warning. Click **More info → Run anyway** or sign the executable for distribution.
 
 ## Configuration and Data
 
