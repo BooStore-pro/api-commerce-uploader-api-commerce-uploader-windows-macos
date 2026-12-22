@@ -2,32 +2,41 @@
 
 Portable single-binary web interface for importing, exporting and managing a **Boostore.pro** site through the **Commerce API**. No PHP, OpenServer, Apache or Node.js is required.
 
-- One executable for Windows / macOS (Intel and Apple Silicon)
+- Ready executables for Windows / macOS (Intel and Apple Silicon)
 - Embedded web interface, opens automatically at `http://127.0.0.1:8787`
 - Local config and downloaded files stay next to the executable in `boostore-data/`
 - 7 interface languages: Русский, English, Українська, Polski, Deutsch, Français, Español
 - Sections: blog articles, blog catalog categories, pages, blocks/menus, products, shop categories, producers, collections, reviews/comments, site CSS style (`style.css`)
 - Download, edit local files, upload selected files, dry run, batch requests, full sync (“All data”), CSS download/edit/upload with confirmation
 
-## Build
+## Download Ready Builds
 
-Requires Go 1.22+ (Go 1.23 recommended).
+Ready-to-run files are published here:
+
+**https://github.com/BooStore-pro/api-commerce-uploader-api-commerce-uploader-windows-macos**
+
+That repository contains **only compiled files** (Windows `.exe` and macOS binaries) — **there is no source code there**, and you do **not** need Go, PHP, OpenServer, Apache or Node.js to run them.
+
+Files to download:
+- `BoostoreManager-Windows-x64.exe` — Windows x64
+- `BoostoreManager-macOS-AppleSilicon` — macOS M1–M4
+- `BoostoreManager-macOS-Intel` — macOS Intel
+
+Just download the file for your OS and follow **Quick Start** below.
+
+## Build From Source (for developers only)
+
+This section is only for developers who have the source code. It is not needed to use the published builds. Requires Go 1.22+ (Go 1.23 recommended).
 
 ```bash
 # Windows x64
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/boostore-manager-windows-amd64.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o BoostoreManager-Windows-x64.exe .
 
 # macOS Intel
-GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/boostore-manager-darwin-amd64 .
+GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o BoostoreManager-macOS-Intel .
 
 # macOS Apple Silicon
-GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/boostore-manager-darwin-arm64 .
-```
-
-On Windows PowerShell:
-
-```powershell
-$env:GOOS="windows"; $env:GOARCH="amd64"; go build -trimpath -ldflags="-s -w" -o dist/boostore-manager-windows-amd64.exe .
+GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o BoostoreManager-macOS-AppleSilicon .
 ```
 
 The GitHub Actions workflow in `.github/workflows/build.yml` builds all targets on push/tag or manually and uploads artifacts; tag builds are attached to GitHub Releases.
